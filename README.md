@@ -62,7 +62,7 @@ This repository includes a `.devcontainer/devcontainer.json` that automatically 
 - **Node.js 22**
 - **Gemini CLI (`gemini`)** — `@google/gemini-cli`
 
-Sign in by running `gemini` and choosing **Login with Google**, or export a `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com).
+> **Auth note:** In GitHub Codespaces, skip **"Login with Google"** (browser OAuth can loop with `invalid_grant`). Use a free **Gemini API key** from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) instead—full steps are inside **Issue #1**.
 </details>
 
 ---

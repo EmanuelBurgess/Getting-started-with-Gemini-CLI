@@ -51,17 +51,22 @@ jobs:
 
             ---
 
-            ### Step 1: Run a Baseline Prompt (No Custom Instructions)
+            ### Step 1: Set Up Auth & Run a Baseline Prompt (No Custom Instructions)
             1. Open your Codespace and wait ~1–2 minutes for \`@google/gemini-cli\` to finish installing.
-            2. In the terminal, verify the CLI and sign in:
+            2. **Get a free Gemini API key** *(recommended for Codespaces — skip **"Login with Google"** to avoid the \`invalid_grant\` OAuth restart loop)*:
+               - Go to [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and sign in with a Google account.
+               - New to Google Cloud? AI Studio automatically creates a free default project and API key for you.
+               - Already use Google Cloud? Click **Create API key** (or import a project under **Dashboard → Projects → Import projects** first).
+            3. **Activate your key and launch Gemini CLI** in the Codespace terminal:
                \`\`\`bash
+               export GEMINI_API_KEY="YOUR_API_KEY_HERE"
                gemini --version
                gemini
                \`\`\`
-               *(Choose **Login with Google**, or export a \`GEMINI_API_KEY\` from Google AI Studio.)*
-            3. Inside \`gemini\`, run **one clear DevOps prompt** (for example: *"@README.md Review how this Codespace lab is structured and suggest 3 improvements for production readiness."*).
-            4. Copy your prompt and the **default response** — you'll save them in \`results.md\`.
-            5. Exit Gemini CLI by typing \`/quit\` (or pressing \`Ctrl+C\` twice).
+               *(Never commit your API key to GitHub. Alternatively, if you run \`gemini\` first, you can paste the key directly into the **Enter Gemini API Key** prompt.)*
+            4. Inside \`gemini\`, run **one clear DevOps prompt** (for example: *"@README.md Review how this Codespace lab is structured and suggest 3 improvements for production readiness."*).
+            5. Copy your prompt and the **default response** — you'll save them in \`results.md\`.
+            6. Exit Gemini CLI by typing \`/quit\` (or pressing \`Ctrl+C\` twice).
 
             ---
 
