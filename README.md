@@ -21,7 +21,7 @@ GitHub Actions will automatically guide you step by step inside **Issue #1** and
 
 *(Tip: Right-click either button → **Open link in new tab**, or middle-click, to keep these instructions open.)*
 
-![Gemini CLI Lab Workflow: Launch, Run & Compare, Push & Verify](assets/lab-workflow.png)
+![Gemini CLI Lab Workflow: Launch, Run & Compare, Push & Verify](assets/lab-workflow.jpeg)
 
 ![Setting up your lab... wait ~20–30 seconds](assets/setting-up-lab.svg)
 
