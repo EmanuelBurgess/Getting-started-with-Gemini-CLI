@@ -1,6 +1,9 @@
 # Getting Started with Gemini CLI (Cloud After Dark)
 
-Welcome! In this hands-on lab, you'll use **Gemini CLI (`gemini`)** inside a pre-configured **GitHub Codespace** to run a prompt twice—first with default behavior, and then with predefined **DevOps Engineer** custom instructions (`GEMINI.md`)—so you can see exactly how persistent instructions steer the model.
+Welcome! In this hands-on lab, you'll use **Gemini CLI (`gemini`)** inside a pre-configured **GitHub Codespace** to master three layers of AI steering:
+1. **Baseline Prompting** (default model behavior)
+2. **Always-On Custom Instructions** (`GEMINI.md`)
+3. **On-Demand Skills** (`.gemini/skills/*/SKILL.md`)
 
 <details>
 <summary><strong>Quick Overview: Custom Instructions Framework</strong></summary>
@@ -41,7 +44,7 @@ No local Node, CLI, or terminal setup is required. Everything runs in your brows
    - Click **Create repository**
 2. **Wait ~20–30 seconds** for GitHub Actions to set up your lab.
 3. **Open the `Issues` tab** (or click **Open Issues** above) and click **Issue #1** — your interactive instructions and Codespaces launch button will be waiting there.
-4. **Complete each step** inside your Codespace by running your prompt, activating `GEMINI.md`, and pushing `GEMINI.md` and `results.md` to `main`.
+4. **Complete each step** inside your Codespace by running your prompt, activating `GEMINI.md`, creating a custom `SKILL.md`, and pushing everything to `main`.
 5. **Check your feedback:** Each time you push, the bot runs automatically and posts a new comment in **Issue #1** telling you whether you passed or what to adjust.
 
 ---
@@ -49,7 +52,8 @@ No local Node, CLI, or terminal setup is required. Everything runs in your brows
 ## What You'll Build
 
 - **`GEMINI.md`** — Activated from the predefined `.lab/GEMINI.md` DevOps Engineer custom instructions so Gemini CLI loads them automatically on every turn.
-- **`results.md`** — A side-by-side comparison of your prompt's **Output 1 (Default — No `GEMINI.md`)** and **Output 2 (With Predefined `GEMINI.md`)**, plus a short takeaway on how the instructions steered the model.
+- **`.gemini/skills/<name>/SKILL.md`** — A reusable, on-demand DevOps skill that triggers only when invoked.
+- **`results.md`** — A side-by-side comparison of **Output 1 (Default)**, **Output 2 (With `GEMINI.md`)**, and **Output 3 (With Custom Skill)**, plus your takeaway on how each layer steered the model.
 
 <details>
 <summary><strong>What's pre-installed in the Codespace?</strong></summary>
