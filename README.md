@@ -1,27 +1,75 @@
 # Getting Started with Gemini CLI (Cloud After Dark)
 
-Welcome! This lab gives you a pre-configured **GitHub Codespace** with **Gemini CLI (`gemini`)** already installed—no local setup required.
+Welcome! In this hands-on lab, you'll use **Gemini CLI (`gemini`)** inside a pre-configured **GitHub Codespace** to run a prompt twice—first with default behavior, and then with predefined **DevOps Engineer** custom instructions (`GEMINI.md`)—so you can see exactly how persistent instructions steer the model.
+
+<details>
+<summary><strong>Quick Overview: Custom Instructions Framework</strong></summary>
+
+Your predefined `.lab/GEMINI.md` uses a 4-part structure you can reuse across any AI tool:
+
+| Section | Purpose | In This Lab |
+| :--- | :--- | :--- |
+| **Role** | Who the AI should act as | Staff DevOps / Platform Engineer |
+| **Context** | Background, audience, and goals | Production-focused; Linux, Git, CI/CD, IaC |
+| **Constraints** | Guardrails and what to avoid | Direct, no fluff; tag `[STATE CHANGE]` or `[COST]` |
+| **Output Format** | How responses are structured | TL;DR → 3 bullets → Operational Check |
+</details>
+
+GitHub Actions will automatically guide you step by step inside **Issue #1** and check your work every time you push.
 
 [![Start Lab](https://img.shields.io/badge/Start_Lab-Use_This_Template-025A9C?style=for-the-badge&logo=github)](https://github.com/EmanuelBurgess/Getting-started-with-Gemini-CLI/generate)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/EmanuelBurgess/Getting-started-with-Gemini-CLI)
 
-*(Tip: Click **Start Lab** first if you want your own repo to save your work, or click **Open in GitHub Codespaces** to jump straight into a quick sandbox.)*
+*(Tip: Right-click either button → **Open link in new tab**, or middle-click, to keep these instructions open.)*
+
+![Gemini CLI Lab Workflow: Launch, Run & Compare, Push & Verify](assets/lab-workflow.png)
+
+![Setting up your lab... wait ~20–30 seconds](assets/setting-up-lab.svg)
+
+[![Open Issues](https://img.shields.io/badge/Open_Issues-Issue_%231-F97316?style=for-the-badge&logo=github)](../../issues)
+
+*(Tip: Only works after you start the lab by clicking "USE THIS TEMPLATE".)*
 
 ---
 
-## What's Pre-Installed
+## How This Lab Works
+
+No local Node, CLI, or terminal setup is required. Everything runs in your browser via **GitHub Codespaces**:
+
+1. **Launch:** Click the **Start Lab** button above (or the green **Use this template** → **Create a new repository** button).
+   - Name your repo (e.g., `my-gemini-cli-lab`)
+   - Set visibility to **Public** so you don't use up private GitHub Actions minutes
+   - Click **Create repository**
+2. **Wait ~20–30 seconds** for GitHub Actions to set up your lab.
+3. **Open the `Issues` tab** (or click **Open Issues** above) and click **Issue #1** — your interactive instructions and Codespaces launch button will be waiting there.
+4. **Complete each step** inside your Codespace by running your prompt, activating `GEMINI.md`, and pushing `GEMINI.md` and `results.md` to `main`.
+5. **Check your feedback:** Each time you push, the bot runs automatically and posts a new comment in **Issue #1** telling you whether you passed or what to adjust.
+
+---
+
+## What You'll Build
+
+- **`GEMINI.md`** — Activated from the predefined `.lab/GEMINI.md` DevOps Engineer custom instructions so Gemini CLI loads them automatically on every turn.
+- **`results.md`** — A side-by-side comparison of your prompt's **Output 1 (Default — No `GEMINI.md`)** and **Output 2 (With Predefined `GEMINI.md`)**, plus a short takeaway on how the instructions steered the model.
+
+<details>
+<summary><strong>What's pre-installed in the Codespace?</strong></summary>
 
 This repository includes a `.devcontainer/devcontainer.json` that automatically sets up:
 - **Node.js 22**
 - **Gemini CLI (`gemini`)** — `@google/gemini-cli`
 
+Sign in by running `gemini` and choosing **Login with Google**, or export a `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com).
+</details>
+
 ---
 
-## Quick Start
+## Troubleshooting & Cleanup
 
-1. **Launch your Codespace:**
-   - Click **Code → Codespaces → Create codespace on main** (or click the badge above).
-   - Wait ~1–2 minutes for the container to finish building.
-2. **Verify Gemini CLI in the terminal:**
-   ```bash
-   gemini --version
+- **Don't see Issue #1 after 30 seconds?**
+  Go to **Settings → Actions → General**, make sure **Read and write permissions** is selected under *Workflow permissions*, click **Save**, then go to the **Actions** tab and run the starter workflow manually.
+- **Free Tier & Storage Reminder:**
+  GitHub Codespaces is free for personal accounts up to **120 core hours/month** (60 hours on a 2-core machine) and **15 GB-month of storage**. When you finish the lab, **delete your Codespace** at [github.com/codespaces](https://github.com/codespaces) so it doesn't count against your monthly storage quota.
+
+---
+
+**Cloud After Dark** • [cloudafterdark.com](https://www.cloudafterdark.com)
