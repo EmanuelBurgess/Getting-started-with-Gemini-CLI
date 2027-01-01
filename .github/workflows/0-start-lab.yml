@@ -1,0 +1,97 @@
+name: Start Gemini CLI Lab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  start:
+    if: github.event.repository.is_template == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Welcome Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+            });
+
+            if (issues.data.length > 0) {
+              console.log('Issue already exists, skipping.');
+              return;
+            }
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const resultsValue = encodeURIComponent(
+              `# Gemini CLI Lab Results\n\n## My Prompt\n(Paste the exact prompt you ran in both Step 1 and Step 2)\n\n## Output 1 (Default — No GEMINI.md)\n\n## Output 2 (With Predefined GEMINI.md)\n\n## What Changed & How It Steered the Model\n(Write 2–3 sentences comparing Output 1 and Output 2)\n`
+            );
+
+            await github.rest.issues.create({
+              owner,
+              repo,
+              title: 'Lab: Prompting & Custom Instructions in Gemini CLI',
+              body: `## Welcome to Getting Started with Gemini CLI! 👋
+
+            In this lab, you'll run **one prompt twice** inside GitHub Codespaces — first with default behavior, and then with predefined custom instructions (\`GEMINI.md\`) — so you can see exactly how persistent instructions steer the model.
+
+            [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/${owner}/${repo})
+            *(Tip: Right-click → **Open link in new tab** to keep Issue #1 open.)*
+
+            ---
+
+            ### Step 1: Run a Prompt (Baseline — No Custom Instructions)
+            1. Open your Codespace and wait ~1–2 minutes for \`@google/gemini-cli\` to finish installing.
+            2. In the terminal, verify the CLI and sign in:
+               \`\`\`bash
+               gemini --version
+               gemini
+               \`\`\`
+               *(Choose **Login with Google**, or export a \`GEMINI_API_KEY\` from Google AI Studio.)*
+            3. Inside \`gemini\`, run **one clear prompt** of your choice (for example: *"@README.md Explain how this Codespace lab works for a beginner."*).
+            4. Copy your prompt and the **default response** — you'll save them in \`results.md\`.
+            5. Exit Gemini CLI by typing \`/quit\` (or pressing \`Ctrl+C\` twice).
+
+            ---
+
+            ### Step 2: Activate Predefined \`GEMINI.md\` & Re-Run
+            This repo includes a hidden starter file at \`.lab/GEMINI.md\`.
+            1. Copy it into your repo root so Gemini CLI loads it automatically:
+               \`\`\`bash
+               cp .lab/GEMINI.md GEMINI.md
+               \`\`\`
+            2. Start \`gemini\` again (or run \`/memory refresh\` if already inside) and inspect what loaded:
+               \`\`\`text
+               /memory show
+               \`\`\`
+            3. Run the **exact same prompt** from Step 1 and observe how the tone, length, and formatting change.
+
+            ---
+
+            ### Step 3: Submit \`GEMINI.md\` & \`results.md\`
+            [![Create results.md](https://img.shields.io/badge/Create_File-results.md-F97316?style=for-the-badge&logo=github)](https://github.com/${owner}/${repo}/new/main?filename=results.md&value=${resultsValue})
+
+            1. Commit and push \`GEMINI.md\` from your Codespace terminal:
+               \`\`\`bash
+               git add GEMINI.md
+               git commit -m "lab: enable predefined GEMINI.md custom instructions"
+               git push origin main
+               \`\`\`
+            2. Click the orange **Create results.md** button above (or create \`results.md\` inside your Codespace and push it) with:
+               - **My Prompt:** The exact prompt you ran twice
+               - **Output 1 (Default — No GEMINI.md)**
+               - **Output 2 (With Predefined GEMINI.md)**
+               - **What Changed & How It Steered the Model:** 2–3 sentences comparing the two outputs
+            3. Commit to \`main\`, then come back to **Issue #1** and wait ~15–20 seconds for automated feedback!
+
+            Every time you push, I'll automatically check your work and comment right here. 🚀
+            `
+            });
